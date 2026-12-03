@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
+<title>QuadWindow</title>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brandmark">Q</span><div><b>QuadWindow</b><small>Workspace móvil</small></div></div><div class="top-actions"><span id="clock">--:--</span><button id="addWindow" class="iconbtn" aria-label="Añadir ventana">＋</button></div></header>
+<main>
+<section class="welcome"><div><p class="eyebrow">TU ESPACIO MULTITAREA</p><h1>Todo en su sitio.</h1><p class="sub">Organiza hasta cuatro paneles en un solo espacio.</p></div><span class="status-dot">LOCAL</span></section>
+<section class="toolbar"><button class="tool active" data-layout="grid">▦ Cuadrícula</button><button class="tool" data-layout="focus">▣ Enfoque</button><button class="tool" id="manageBtn">☷ Tareas</button></section>
+<section id="workspace" class="workspace" aria-label="Espacio de ventanas">
+<article class="window" data-window="browser"><div class="window-head"><span class="window-icon">◎</span><b>Navegador</b><button class="window-menu" aria-label="Cerrar">×</button></div><div class="window-body"><p class="muted">Abre una página web dentro de este panel.</p><form class="url-form"><input type="url" placeholder="https://ejemplo.com" aria-label="Dirección web"><button>Abrir</button></form><div class="quicklinks"><button data-url="https://www.google.com">Google ↗</button><button data-url="https://www.youtube.com">YouTube ↗</button></div><div class="embed-area">Las páginas que bloqueen la inserción se abrirán en Safari.</div></div></article>
+<article class="window" data-window="notes"><div class="window-head"><span class="window-icon">✎</span><b>Notas rápidas</b><button class="window-menu" aria-label="Cerrar">×</button></div><div class="window-body"><textarea id="notes" placeholder="Escribe ideas, enlaces o recordatorios..."></textarea><small class="save-state">Guardado en este dispositivo</small></div></article>
+<article class="window" data-window="tasks"><div class="window-head"><span class="window-icon">⇩</span><b>Tareas y descargas</b><button class="window-menu" aria-label="Cerrar">×</button></div><div class="window-body"><p class="muted">Supervisa tareas iniciadas desde este espacio.</p><form id="taskForm" class="task-form"><input id="taskName" required maxlength="70" placeholder="Nombre de la tarea"><button>＋</button></form><div id="taskList" class="task-list"><p class="empty">Todavía no hay tareas.</p></div><small class="save-state">No detecta descargas de otras apps.</small></div></article>
+<article class="window" data-window="launcher"><div class="window-head"><span class="window-icon">⌘</span><b>Accesos rápidos</b><button class="window-menu" aria-label="Cerrar">×</button></div><div class="window-body"><div class="app-grid"><button data-open="instagram"><span class="app-icon insta">◎</span>Instagram</button><button data-open="youtube"><span class="app-icon yt">▶</span>YouTube</button><button data-open="tiktok"><span class="app-icon tt">♪</span>TikTok</button><button data-open="safari"><span class="app-icon saf">◉</span>Safari</button></div><p class="muted tiny">Los accesos abren la app o web correspondiente; no crean ventanas flotantes del sistema.</p></div></article>
+</section>
+<section id="taskManager" class="manager hidden"><div class="manager-head"><div><p class="eyebrow">CONTROL</p><h2>Centro de tareas</h2></div><button id="closeManager" class="iconbtn">×</button></div><p class="muted">QuadWindow puede guardar y mostrar tareas que tú añadas aquí. No puede leer el progreso interno de juegos, Instagram ni descargas ajenas.</p><div id="managerTasks"></div></section>
+</main>
+<footer><span>QuadWindow · V1.0</span><span>Los datos se guardan localmente</span></footer>
+<script src="app.js"></script>
+</body></html>
